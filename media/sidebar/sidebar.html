@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{styleUri}}" rel="stylesheet">
+    <title>Code Stats Sidebar</title>
+</head>
+
+<body>
+    <h3>Code Stats</h3>
+    <p>Track your coding activity.</p>
+    <button id="open-btn">Open Dashboard</button>
+    <script nonce="{{nonce}}">
+        const vscode = acquireVsCodeApi();
+        document.getElementById('open-btn').addEventListener('click', () => {
+            vscode.postMessage({ type: 'openDashboard' });
+        });
+    </script>
+</body>
+
+</html>
